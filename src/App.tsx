@@ -28,14 +28,18 @@ import {
   Tag,
   PiggyBank,
   Compass,
-  Map
+  Map,
+  Bell,
+  BellRing
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Product, CartItem, StoreCart, GeminiOptimizationResult, StoreName, ProductCategory } from './types';
+import { Product, CartItem, StoreCart, GeminiOptimizationResult, StoreName, ProductCategory, PriceAlert } from './types';
 import { mockProducts, dominicanBundles } from './productsData';
 import { SupermarketMapSection } from './components/SupermarketMap';
 import { DominicanFlagBadge, GuiraIcon, TamboraIcon, DominicanCulturalAccent } from './components/DominicanCultureIcons';
 import { SecurityBadgeButton, SecurityModal } from './components/SecurityNotice';
+import { PriceAlertsModal } from './components/PriceAlertsModal';
+import { SavingsComparisonChart } from './components/SavingsComparisonChart';
 
 // Helper for direct store purchase links in Dominican Republic
 export const getStorePurchaseUrl = (store: StoreName, query?: string, customUrl?: string): string => {
@@ -97,6 +101,83 @@ export default function App() {
   const [checkoutCompleted, setCheckoutCompleted] = useState(false);
   const [cartFilterStore, setCartFilterStore] = useState<'all' | StoreName>('all');
   const [isSecurityModalOpen, setIsSecurityModalOpen] = useState(false);
+
+  // Price Alerts state
+  const [priceAlerts, setPriceAlerts] = useState<PriceAlert[]>(() => {
+    const saved = localStorage.getItem('domiahorro_price_alerts');
+    if (saved) {
+      try { return JSON.parse(saved); } catch { return []; }
+    }
+    return [
+      {
+        id: 'alert-demo-1',
+        productId: 'p-1',
+        productName: 'Arroz Súper Selecto Campo (10 lbs)',
+        productCategory: 'Canasta Básica',
+        currentPrice: 245,
+        currentStore: 'Sirena',
+        targetPrice: 230,
+        notifyAnyDrop: false,
+        createdAt: new Date().toISOString(),
+        triggered: false
+      },
+      {
+        id: 'alert-demo-2',
+        productId: 'p-2',
+        productName: 'Aceite Vegetal Crisol (1 Galón)',
+        productCategory: 'Canasta Básica',
+        currentPrice: 510,
+        currentStore: 'Jumbo',
+        targetPrice: 480,
+        notifyAnyDrop: true,
+        createdAt: new Date().toISOString(),
+        triggered: false
+      }
+    ];
+  });
+
+  const [isPriceAlertModalOpen, setIsPriceAlertModalOpen] = useState(false);
+  const [selectedProductForAlert, setSelectedProductForAlert] = useState<Product | null>(null);
+  const [activeToastAlert, setActiveToastAlert] = useState<PriceAlert | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem('domiahorro_price_alerts', JSON.stringify(priceAlerts));
+  }, [priceAlerts]);
+
+  const handleSaveAlert = (newAlertData: Omit<PriceAlert, 'id' | 'createdAt'>) => {
+    const newAlert: PriceAlert = {
+      ...newAlertData,
+      id: `alert-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      triggered: false
+    };
+    setPriceAlerts(prev => [newAlert, ...prev]);
+  };
+
+  const handleDeleteAlert = (alertId: string) => {
+    setPriceAlerts(prev => prev.filter(a => a.id !== alertId));
+  };
+
+  const handleSimulatePriceDrop = (alertId: string) => {
+    setPriceAlerts(prev => prev.map(a => {
+      if (a.id === alertId) {
+        const droppedPrice = Math.max(10, Math.round(a.currentPrice * 0.85));
+        const updatedAlert: PriceAlert = {
+          ...a,
+          triggered: true,
+          triggeredPrice: droppedPrice,
+          triggeredStore: a.currentStore === 'Sirena' ? 'Jumbo' : 'Sirena'
+        };
+        setActiveToastAlert(updatedAlert);
+        return updatedAlert;
+      }
+      return a;
+    }));
+  };
+
+  const handleClearTriggeredAlerts = () => {
+    setPriceAlerts(prev => prev.map(a => ({ ...a, triggered: false })));
+  };
 
   // Load products on mount
   useEffect(() => {
@@ -376,7 +457,21 @@ export default function App() {
               — Monitoreo diario de precios reales en supermercados en RD
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <button
+              onClick={() => {
+                setSelectedProductForAlert(selectedProductForComparison);
+                setIsPriceAlertModalOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/40 text-amber-300 text-[11px] font-extrabold hover:bg-amber-500/20 transition cursor-pointer relative shadow-xs"
+              title="Ver y Gestionar Alertas de Precios"
+            >
+              <Bell className="h-3.5 w-3.5 text-amber-400" />
+              <span>Alertas ({priceAlerts.length})</span>
+              {priceAlerts.some(a => a.triggered) && (
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping absolute -top-0.5 -right-0.5" />
+              )}
+            </button>
             <SecurityBadgeButton onClick={() => setIsSecurityModalOpen(true)} />
             <div className="flex items-center gap-1 text-slate-300">
               <MapPin className="h-3.5 w-3.5 text-rose-400" />
@@ -736,16 +831,30 @@ export default function App() {
                           </span>
                         </div>
 
-                        <a
-                          href={getStorePurchaseUrl(selectedProductForComparison.store, selectedProductForComparison.name, selectedProductForComparison.url)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full sm:w-auto px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs"
-                          title={`Ir a comprar ${selectedProductForComparison.name} en ${selectedProductForComparison.store}`}
-                        >
-                          <span>Comprar en {selectedProductForComparison.store}</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
+                        <div className="flex items-center gap-2 w-full sm:w-auto flex-wrap sm:flex-nowrap justify-end">
+                          <button
+                            onClick={() => {
+                              setSelectedProductForAlert(selectedProductForComparison);
+                              setIsPriceAlertModalOpen(true);
+                            }}
+                            className="px-3 py-1.5 bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-extrabold rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                            title="Establecer alerta de baja de precio para este producto"
+                          >
+                            <BellRing className="h-3.5 w-3.5 text-amber-600" />
+                            <span>Crear Alerta 🔔</span>
+                          </button>
+
+                          <a
+                            href={getStorePurchaseUrl(selectedProductForComparison.store, selectedProductForComparison.name, selectedProductForComparison.url)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs"
+                            title={`Ir a comprar ${selectedProductForComparison.name} en ${selectedProductForComparison.store}`}
+                          >
+                            <span>Comprar en {selectedProductForComparison.store}</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
                       </div>
                     </div>
 
@@ -1173,6 +1282,8 @@ export default function App() {
               </div>
             </div>
 
+            {/* Recharts Savings Bar Chart: Most Expensive vs Cheapest Store */}
+            <SavingsComparisonChart cart={cart} allStores={allStores} />
 
             {cart.length === 0 ? (
               <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-4 shadow-xs">
@@ -1456,6 +1567,74 @@ export default function App() {
 
       {/* Security & Ethics Modal */}
       <SecurityModal isOpen={isSecurityModalOpen} onClose={() => setIsSecurityModalOpen(false)} />
+
+      {/* Price Alerts Modal */}
+      <PriceAlertsModal
+        isOpen={isPriceAlertModalOpen}
+        onClose={() => setIsPriceAlertModalOpen(false)}
+        selectedProduct={selectedProductForAlert || selectedProductForComparison}
+        alerts={priceAlerts}
+        onSaveAlert={handleSaveAlert}
+        onDeleteAlert={handleDeleteAlert}
+        onSimulatePriceDrop={handleSimulatePriceDrop}
+        onClearTriggeredAlerts={handleClearTriggeredAlerts}
+      />
+
+      {/* Real-time Simulated Price Drop Toast Banner */}
+      <AnimatePresence>
+        {activeToastAlert && (
+          <motion.div
+            initial={{ opacity: 0, y: -50, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.9 }}
+            className="fixed top-16 right-4 z-50 max-w-md bg-slate-900 border-2 border-emerald-500 text-white rounded-2xl p-4 shadow-2xl flex items-start gap-3"
+          >
+            <div className="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl shrink-0">
+              <BellRing className="h-6 w-6 animate-bounce" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-black uppercase text-emerald-400 tracking-wider flex items-center gap-1">
+                  <DominicanFlagBadge className="h-2.5 w-3.5" />
+                  ¡ALERTA DE DESCUENTO EN RD!
+                </span>
+                <button
+                  onClick={() => setActiveToastAlert(null)}
+                  className="text-slate-400 hover:text-white text-xs font-bold cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+              <h4 className="font-extrabold text-white text-xs mt-1 truncate">
+                {activeToastAlert.productName}
+              </h4>
+              <p className="text-[11px] text-slate-300 mt-1">
+                ¡El precio bajó a <strong className="text-emerald-400 font-mono">RD$ {activeToastAlert.triggeredPrice?.toLocaleString()}</strong> en <strong className="text-amber-300">{activeToastAlert.triggeredStore || activeToastAlert.currentStore}</strong>!
+              </p>
+              <div className="mt-2.5 flex items-center gap-2">
+                <a
+                  href={getStorePurchaseUrl(activeToastAlert.triggeredStore || activeToastAlert.currentStore, activeToastAlert.productName)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-[11px] rounded-lg transition flex items-center gap-1 shadow-sm"
+                >
+                  <span>Comprar Oferta</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <button
+                  onClick={() => {
+                    setIsPriceAlertModalOpen(true);
+                    setActiveToastAlert(null);
+                  }}
+                  className="px-2.5 py-1.5 bg-slate-800 text-slate-300 text-[11px] font-bold rounded-lg hover:bg-slate-700 transition cursor-pointer"
+                >
+                  Ver Alertas
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-400 text-xs border-t border-slate-800 py-8 mt-12 font-sans">

@@ -95,6 +95,23 @@ export interface DominicanBundle {
   }[];
 }
 
+export interface PriceAlert {
+  id: string;
+  productId: string;
+  productName: string;
+  productCategory: ProductCategory;
+  productImage?: string;
+  currentPrice: number;
+  currentStore: StoreName;
+  targetPrice: number;
+  contactInfo?: string; // Email o WhatsApp opcional
+  notifyAnyDrop: boolean;
+  createdAt: string;
+  triggered?: boolean;
+  triggeredPrice?: number;
+  triggeredStore?: StoreName;
+}
+
 export interface SupermarketBranch {
   id: string;
   name: string;
