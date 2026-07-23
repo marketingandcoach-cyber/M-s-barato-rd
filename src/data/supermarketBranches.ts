@@ -1,0 +1,213 @@
+import { SupermarketBranch } from '../types';
+
+export const dominicanBranches: SupermarketBranch[] = [
+  // Santo Domingo - Distrito Nacional
+  {
+    id: 'sirena-churchill',
+    name: 'Sirena Churchill',
+    store: 'Sirena',
+    city: 'Santo Domingo',
+    sector: 'Piantini / Churchill',
+    address: 'Av. Winston Churchill esquina Gustavo Mejía Ricart, Santo Domingo',
+    lat: 18.4721,
+    lng: -69.9405,
+    phone: '(809) 472-4444',
+    hours: '7:00 AM - 10:00 PM',
+    isOpen: true,
+    features: ['Delivery', 'Parqueo Gratis', 'Farmacia', 'Cajeros BHD/Banreservas/Popular', 'Panadería'],
+    rating: 4.6,
+    storeColor: '#e11d48', // Red Rose
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sirena+Churchill+Santo+Domingo'
+  },
+  {
+    id: 'bravo-churchill',
+    name: 'Supermercados Bravo Churchill',
+    store: 'Supermercados Bravo',
+    city: 'Santo Domingo',
+    sector: 'Piantini / Evaristo Morales',
+    address: 'Av. Winston Churchill esq. Calle José Brea Peña, Santo Domingo',
+    lat: 18.4682,
+    lng: -69.9422,
+    phone: '(809) 533-2000',
+    hours: '7:00 AM - 10:30 PM',
+    isOpen: true,
+    features: ['Delivery Gratis', 'Panadería Propia', 'Carnicería Fina', 'Parqueo Techado', 'Cajeros'],
+    rating: 4.8,
+    storeColor: '#16a34a', // Emerald Green
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Supermercados+Bravo+Churchill'
+  },
+  {
+    id: 'jumbo-luperon',
+    name: 'Jumbo Luperón',
+    store: 'Jumbo',
+    city: 'Santo Domingo',
+    sector: 'Av. Luperón',
+    address: 'Av. Luperón esq. Gustavo Mejía Ricart, Santo Domingo',
+    lat: 18.4763,
+    lng: -69.9712,
+    phone: '(809) 567-2000',
+    hours: '7:30 AM - 10:00 PM',
+    isOpen: true,
+    features: ['Área de Tecnología', 'Jumbo Express Delivery', 'Farmacia Carol', 'Parqueo Amplio'],
+    rating: 4.7,
+    storeColor: '#dc2626', // Red
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jumbo+Luperon+Santo+Domingo'
+  },
+  {
+    id: 'nacional-tiradentes',
+    name: 'Supermercados El Nacional Tiradentes',
+    store: 'El Nacional',
+    city: 'Santo Domingo',
+    sector: 'Naco / Tiradentes',
+    address: 'Av. Tiradentes esq. Gustavo Mejía Ricart, Santo Domingo',
+    lat: 18.4750,
+    lng: -69.9280,
+    phone: '(809) 565-5555',
+    hours: '7:30 AM - 10:00 PM',
+    isOpen: true,
+    features: ['Orgánicos & Gourmet', 'Delivery', 'Cava de Vinos', 'Cajeros', 'Parqueo Techado'],
+    rating: 4.7,
+    storeColor: '#0284c7', // Sky Blue
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Supermercados+El+Nacional+Tiradentes'
+  },
+  {
+    id: 'pricesmart-prados',
+    name: 'PriceSmart Los Prados',
+    store: 'PriceSmart RD',
+    city: 'Santo Domingo',
+    sector: 'Los Prados',
+    address: 'Av. Charles Summer No. 54, Los Prados, Santo Domingo',
+    lat: 18.4831,
+    lng: -69.9518,
+    phone: '(809) 334-8000',
+    hours: '8:00 AM - 9:00 PM',
+    isOpen: true,
+    features: ['Club de Compras por Mayor', 'Óptica', 'Llantería', 'Cafetería & Pizza', 'Parqueo Privado'],
+    rating: 4.8,
+    storeColor: '#1d4ed8', // Dark Blue
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=PriceSmart+Los+Prados'
+  },
+  {
+    id: 'plaza-lama-27',
+    name: 'Plaza Lama 27 de Febrero',
+    store: 'Plaza Lama',
+    city: 'Santo Domingo',
+    sector: 'Mirador Norte / 27 Febrero',
+    address: 'Av. 27 de Febrero esq. Winston Churchill, Santo Domingo',
+    lat: 18.4651,
+    lng: -69.9419,
+    phone: '(809) 541-1111',
+    hours: '8:00 AM - 9:30 PM',
+    isOpen: true,
+    features: ['Súper y Electrodomésticos', 'Delivery', 'Ofertas en Tecnología', 'Parqueo Guardado'],
+    rating: 4.4,
+    storeColor: '#f97316', // Orange
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Plaza+Lama+27+de+Febrero'
+  },
+  {
+    id: 'ole-espana',
+    name: 'Hipermercados Olé Av. España',
+    store: 'Hipermercados Olé',
+    city: 'Santo Domingo Este',
+    sector: 'Av. España',
+    address: 'Av. España no. 12, Santo Domingo Este',
+    lat: 18.4795,
+    lng: -69.8712,
+    phone: '(809) 592-1212',
+    hours: '7:30 AM - 10:00 PM',
+    isOpen: true,
+    features: ['Precios Económicos', 'Panadería', 'Cajeros', 'Delivery'],
+    rating: 4.3,
+    storeColor: '#eab308', // Yellow
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hipermercados+Ole+Avenida+Espana'
+  },
+
+  // Santo Domingo Este
+  {
+    id: 'jumbo-megacentro',
+    name: 'Jumbo Megacentro',
+    store: 'Jumbo',
+    city: 'Santo Domingo Este',
+    sector: 'San Isidro / Megacentro',
+    address: 'Av. San Isidro esq. Carretera Mella, Megacentro, SDE',
+    lat: 18.5023,
+    lng: -69.8519,
+    phone: '(809) 788-2000',
+    hours: '8:00 AM - 10:00 PM',
+    isOpen: true,
+    features: ['Centro Comercial', 'Cines', 'Bancos Integrados', 'Food Court', 'Amplio Parqueo'],
+    rating: 4.7,
+    storeColor: '#dc2626',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jumbo+Megacentro+Santo+Domingo'
+  },
+  {
+    id: 'sirena-san-isidro',
+    name: 'Sirena Autopista San Isidro',
+    store: 'Sirena',
+    city: 'Santo Domingo Este',
+    sector: 'San Isidro',
+    address: 'Autopista San Isidro km 2.5, Santo Domingo Este',
+    lat: 18.4981,
+    lng: -69.8390,
+    phone: '(809) 598-4444',
+    hours: '7:30 AM - 10:00 PM',
+    isOpen: true,
+    features: ['Delivery', 'Farmacia', 'Ferretería', 'Comida Preparada'],
+    rating: 4.5,
+    storeColor: '#e11d48',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sirena+San+Isidro+Santo+Domingo'
+  },
+
+  // Santiago de los Caballeros
+  {
+    id: 'sirena-el-embrujo',
+    name: 'Sirena El Embrujo Santiago',
+    store: 'Sirena',
+    city: 'Santiago',
+    sector: 'Autopista Duarte / El Embrujo',
+    address: 'Aut. Duarte km 2.5, Santiago de los Caballeros',
+    lat: 19.4410,
+    lng: -70.6721,
+    phone: '(809) 581-4444',
+    hours: '7:30 AM - 10:00 PM',
+    isOpen: true,
+    features: ['Delivery', 'Parqueo Seguro', 'Restaurante', 'Cajeros BHD/Banreservas/Popular'],
+    rating: 4.7,
+    storeColor: '#e11d48',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sirena+Santiago+Duarte'
+  },
+  {
+    id: 'bravo-santiago',
+    name: 'Supermercados Bravo Santiago',
+    store: 'Supermercados Bravo',
+    city: 'Santiago',
+    sector: 'Los Jardines Metropolitanos',
+    address: 'Av. Metropolitana no. 42, Los Jardines, Santiago',
+    lat: 19.4580,
+    lng: -70.6890,
+    phone: '(809) 582-2000',
+    hours: '7:00 AM - 10:00 PM',
+    isOpen: true,
+    features: ['Fresco y Natural', 'Carnicería de Primera', 'Panadería Fina', 'Delivery'],
+    rating: 4.8,
+    storeColor: '#16a34a',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Supermercados+Bravo+Santiago'
+  },
+  {
+    id: 'jumbo-santiago',
+    name: 'Jumbo Colinas Mall Santiago',
+    store: 'Jumbo',
+    city: 'Santiago',
+    sector: 'Las Colinas / Av. 27 de Febrero',
+    address: 'Av. 27 de Febrero, Colinas Mall, Santiago',
+    lat: 19.4671,
+    lng: -70.7025,
+    phone: '(809) 575-2000',
+    hours: '8:00 AM - 9:30 PM',
+    isOpen: true,
+    features: ['Ubicación Estratégica', 'Electro', 'Ropa', 'Delivery Express'],
+    rating: 4.6,
+    storeColor: '#dc2626',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jumbo+Santiago+Colinas+Mall'
+  }
+];

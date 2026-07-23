@@ -1,0 +1,8 @@
+{
+  "name": "DOMIAHORRO SHOP",
+  "description": "El comparador de precios, supermercados y ahorro inteligente #1 de República Dominicana. Compara ofertas reales en Jumbo, La Sirena, Supermercados Bravo, El Nacional, Hipermercados Olé, Plaza Lama, Aprecio y Garrido en pesos dominicanos (RD$).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
